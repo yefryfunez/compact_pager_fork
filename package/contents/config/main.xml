@@ -6,10 +6,6 @@
 <kcfgfile name=""/>
 
 	<group name="General">
-		<entry name="showDesktopNames" type="Bool">
-			<label>Show Desktop names rather than numbers</label>
-			<default>false</default>
-		</entry>
 		<entry name="showWindowIcons" type="Bool">
 			<label>Show window icons rather than numbers</label>
 			<default>true</default>

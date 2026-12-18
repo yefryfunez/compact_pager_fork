@@ -35,7 +35,6 @@ KCM.SimpleKCM {
 	property alias cfg_currentDesktopSelected: currentDesktopSelectedBox.currentIndex
 	property alias cfg_actionOnCompactLayout: actionOnCompactLayout.checked
 	property alias cfg_stayVisible: stayVisible.checked
-	property alias cfg_showDesktopNames: showDesktopNames.checked
 	property alias cfg_showWindowIcons: showWindowIcons.checked
 	property alias cfg_showOnlyCurrentScreen: showOnlyCurrentScreen.checked
 	property alias cfg_hideDesktopsWithoutWindows: hideDesktopsWithoutWindows.checked
@@ -94,19 +93,14 @@ KCM.SimpleKCM {
 		}
 
 		QtControls.ButtonGroup {
-			buttons: [showDesktopNumbers, showDesktopNames, showWindowIcons]
+			buttons: [showDesktopNumbers, showWindowIcons]
 		}
 
 		QtControls.RadioButton {
 			id: showDesktopNumbers
 			Kirigami.FormData.label: i18n("What to show in box:")
 			text: i18n("Show desktop numbers")
-			checked: !showDesktopNames.checked && !showWindowIcons.checked
-		}
-
-		QtControls.RadioButton {
-			id: showDesktopNames
-			text: i18n("Show desktop names")
+			checked: !showWindowIcons.checked
 		}
 
 		QtControls.RadioButton {
@@ -123,8 +117,8 @@ KCM.SimpleKCM {
 		}
 
 		QtLayouts.RowLayout {
+			enabled: showWindowIcons.checked
 			QtLayouts.Layout.fillWidth: true
-
 			Kirigami.FormData.label: i18n("Indicator size:")
 			QtControls.ComboBox {
 				id: indicatorSize
@@ -132,8 +126,8 @@ KCM.SimpleKCM {
 			}
 		}
 		QtLayouts.RowLayout {
+			enabled: showWindowIcons.checked
 			QtLayouts.Layout.fillWidth: true
-
 			Kirigami.FormData.label: i18n("Indicator Position:")
 			QtControls.ComboBox {
 				id: indicatorPosition

@@ -85,12 +85,6 @@ GridLayout {
 	columns: {
 		let cols = modelColumns()
 
-		// names are larger and don't all have equal width, so there's no point even
-		// trying to figure out if it would fit
-		if (plasmoid.configuration.showDesktopNames) {
-			return cols
-		}
-
 		switch (Plasmoid.formFactor) {
 			// for vertical and horizontal panels, we ignore the height and width, respectively
 			// since the plasmoid can scale in those directions
@@ -123,7 +117,7 @@ GridLayout {
 					&& (tasksModel.count > 0 || !plasmoid.configuration.hideDesktopsWithoutWindows)
 				)
 
-			text: plasmoid.configuration.showDesktopNames ? pagerModel.desktopNames[index] : index + 1
+			text: index + 1
 
 			Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
 
