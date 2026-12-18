@@ -137,9 +137,9 @@ Rectangle {
 					id: countBadge
 					visible: iconItem.hasMultipleWindows && iconItem.appIndex < plasmoid.configuration.iconsPerDesktop
 
+					//==========================================================================================
 					property int _horizontalPosition: plasmoid.configuration.indicatorPosition % 3
 					property int _verticalPosition: Math.floor(plasmoid.configuration.indicatorPosition / 3)
-
 					anchors {
 						left: _horizontalPosition === 0 ? parent.left : undefined
 						horizontalCenter: _horizontalPosition === 1 ? parent.horizontalCenter : undefined
@@ -154,6 +154,8 @@ Rectangle {
 						topMargin: -2
 						bottomMargin: -2
 					}
+
+					//==========================================================================================
 					property int _indicatorSize: Math.round(
 						iconGrid.iconSize * (plasmoid.configuration.indicatorSize === 0 ? 0.5 : (plasmoid.configuration.indicatorSize === 2 ? 0.7 : 0.6))
 					)
@@ -162,19 +164,26 @@ Rectangle {
 					width: _indicatorSize
 					radius: height / 2
 
+
+					//==========================================================================================
 					color: Kirigami.Theme.highlightColor
-					border.color: Kirigami.Theme.backgroundColor
+					border.color: Qt.rgba(
+						Math.max(0, Kirigami.Theme.highlightColor.r + 0.2),
+						Math.max(0, Kirigami.Theme.highlightColor.g + 0.2),
+						Math.max(0, Kirigami.Theme.highlightColor.b + 0.2),
+						Kirigami.Theme.highlightColor.a
+					)
+					
 
 					Text {
 						id: countText
 						anchors.centerIn: parent
 						text: !numberBox.showWindowCountNumber ? "+"
-						: (iconItem.windowCount > 9 ? "9+" : iconItem.windowCount)
+						: (iconItem.windowCount > 9 ? "+" : iconItem.windowCount)
 
 						color: Kirigami.Theme.highlightedTextColor
-						// font.bold: false
 						font.weight: Font.DemiBold
-						font.pixelSize: Math.round(countBadge.height * 0.8)
+						font.pixelSize: Math.round(countBadge.height * (iconItem.windowCount > 9 ? 1.0 : 0.8))
 					}
 				}
 			}
