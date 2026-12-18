@@ -41,6 +41,7 @@ KCM.SimpleKCM {
 	property alias cfg_hideDesktopsWithoutWindows: hideDesktopsWithoutWindows.checked
 	property alias cfg_iconsPerDesktop: iconsPerDesktop.value
 	property alias cfg_indicatorSize: indicatorSize.currentIndex
+	property alias cfg_indicatorPosition: indicatorPosition.currentIndex
 
 	Kirigami.FormLayout {
 		id: layoutGeneral
@@ -128,6 +129,19 @@ KCM.SimpleKCM {
 			QtControls.ComboBox {
 				id: indicatorSize
 				model: [i18n("Small"), i18n("Medium"), i18n("Big")]
+			}
+		}
+		QtLayouts.RowLayout {
+			QtLayouts.Layout.fillWidth: true
+
+			Kirigami.FormData.label: i18n("Indicator Position:")
+			QtControls.ComboBox {
+				id: indicatorPosition
+				model: [
+					i18n("Top left"), i18n("Top middle"), i18n("Top right"),
+					i18n("Center left"), i18n("Center middle"), i18n("Center right"),
+					i18n("Bottom left"), i18n("Bottom middle"), i18n("Bottom right"),
+					]
 			}
 		}
 

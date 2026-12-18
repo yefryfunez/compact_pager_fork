@@ -27,6 +27,21 @@
 			</choices>
 			<default>1</default>
 		</entry>
+		<entry name="indicatorPosition" type="Enum">
+			<label>Indicator position</label>
+			<choices>
+				<choice name="topLeft"/>
+				<choice name="topMiddle"/>
+				<choice name="topRight"/>
+				<choice name="centerLeft"/>
+				<choice name="centerMiddle"/>
+				<choice name="centerRight"/>
+				<choice name="bottomLeft"/>
+				<choice name="bottomMiddle"/>
+				<choice name="bottomRight"/>
+			</choices>
+			<default>8</default>
+		</entry>
 		<entry name="showOnlyCurrentScreen" type="Bool">
 			<label>Only show windows from current Screen in pager</label>
 			<default>false</default>

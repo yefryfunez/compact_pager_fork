@@ -137,10 +137,23 @@ Rectangle {
 					id: countBadge
 					visible: iconItem.hasMultipleWindows && iconItem.appIndex < plasmoid.configuration.iconsPerDesktop
 
-					anchors.right: parent.right
-					anchors.bottom: parent.bottom
-					anchors.bottomMargin: -2
-					anchors.rightMargin: -2
+					property int _horizontalPosition: plasmoid.configuration.indicatorPosition % 3
+					property int _verticalPosition: Math.floor(plasmoid.configuration.indicatorPosition / 3)
+
+					anchors {
+						left: _horizontalPosition === 0 ? parent.left : undefined
+						horizontalCenter: _horizontalPosition === 1 ? parent.horizontalCenter : undefined
+						right: _horizontalPosition === 2 ? parent.right : undefined
+
+						top: _verticalPosition === 0 ? parent.top : undefined
+						verticalCenter: _verticalPosition === 1 ? parent.verticalCenter : undefined
+						bottom: _verticalPosition === 2 ? parent.bottom : undefined
+						
+						leftMargin: -2
+						rightMargin: -2
+						topMargin: -2
+						bottomMargin: -2
+					}
 					property int _indicatorSize: Math.round(
 						iconGrid.iconSize * (plasmoid.configuration.indicatorSize === 0 ? 0.5 : (plasmoid.configuration.indicatorSize === 2 ? 0.7 : 0.6))
 					)
@@ -150,7 +163,6 @@ Rectangle {
 					radius: height / 2
 
 					color: Kirigami.Theme.highlightColor
-					//border.width: 0
 					border.color: Kirigami.Theme.backgroundColor
 
 					Text {
@@ -160,7 +172,8 @@ Rectangle {
 						: (iconItem.windowCount > 9 ? "9+" : iconItem.windowCount)
 
 						color: Kirigami.Theme.highlightedTextColor
-						font.bold: true
+						// font.bold: false
+						font.weight: Font.DemiBold
 						font.pixelSize: Math.round(countBadge.height * 0.8)
 					}
 				}
