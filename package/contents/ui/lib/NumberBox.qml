@@ -141,9 +141,12 @@ Rectangle {
 					anchors.bottom: parent.bottom
 					anchors.bottomMargin: -2
 					anchors.rightMargin: -2
+					property int _indicatorSize: Math.round(
+						iconGrid.iconSize * (plasmoid.configuration.indicatorSize === 0 ? 0.5 : (plasmoid.configuration.indicatorSize === 2 ? 0.7 : 0.6))
+					)
 
-					height: Math.round(Math.max(10, iconGrid.iconSize * 0.6))
-					width: Math.max(height, countText.implicitWidth + 4)
+					height: _indicatorSize
+					width: _indicatorSize
 					radius: height / 2
 
 					color: Kirigami.Theme.highlightColor
@@ -158,7 +161,7 @@ Rectangle {
 
 						color: Kirigami.Theme.highlightedTextColor
 						font.bold: true
-						font.pixelSize: Math.round(countBadge.height * 0.7)
+						font.pixelSize: Math.round(countBadge.height * 0.8)
 					}
 				}
 			}

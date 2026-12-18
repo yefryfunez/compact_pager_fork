@@ -18,6 +18,15 @@
 			<label>Define number of window icons to show per desktop</label>
 			<default>3</default>
 		</entry>
+		<entry name="indicatorSize" type="Enum">
+			<label>Indicator size</label>
+			<choices>
+				<choice name="Small"/>
+				<choice name="Medium"/>
+				<choice name="Big"/>
+			</choices>
+			<default>1</default>
+		</entry>
 		<entry name="showOnlyCurrentScreen" type="Bool">
 			<label>Only show windows from current Screen in pager</label>
 			<default>false</default>
@@ -153,6 +162,4 @@
 	</group>
 
 </kcfg>
-
-
 

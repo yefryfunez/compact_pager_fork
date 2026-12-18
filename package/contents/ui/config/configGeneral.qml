@@ -40,6 +40,7 @@ KCM.SimpleKCM {
 	property alias cfg_showOnlyCurrentScreen: showOnlyCurrentScreen.checked
 	property alias cfg_hideDesktopsWithoutWindows: hideDesktopsWithoutWindows.checked
 	property alias cfg_iconsPerDesktop: iconsPerDesktop.value
+	property alias cfg_indicatorSize: indicatorSize.currentIndex
 
 	Kirigami.FormLayout {
 		id: layoutGeneral
@@ -82,6 +83,10 @@ KCM.SimpleKCM {
 			id: hideDesktopsWithoutWindows
 			text: i18n("Hide desktops without any windows")
 		}
+		
+		Kirigami.Separator {
+			Kirigami.FormData.isSection: true
+		}
 
 		Item {
 			Kirigami.FormData.isSection: true
@@ -116,6 +121,19 @@ KCM.SimpleKCM {
 			stepSize: 1
 		}
 
+		QtLayouts.RowLayout {
+			QtLayouts.Layout.fillWidth: true
+
+			Kirigami.FormData.label: i18n("Indicator size:")
+			QtControls.ComboBox {
+				id: indicatorSize
+				model: [i18n("Small"), i18n("Medium"), i18n("Big")]
+			}
+		}
+
+		Kirigami.Separator {
+			Kirigami.FormData.isSection: true
+		}
 		Item {
 			Kirigami.FormData.isSection: true
 		}
